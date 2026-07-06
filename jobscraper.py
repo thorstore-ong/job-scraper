@@ -1,5 +1,7 @@
 import logging 
 import os 
+import smtplib
+from email.message import EmailMessage
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -117,6 +119,17 @@ def format_digest(jobs: list[dict]) -> str:
 
     return "\n".join(lines)
 
+def send_email(subject: str, body: str):
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"]=os.environ["EMAIL_ADDRESS"]
+    msg["To"]=os.environ["EMAIL_TO"]
+    msg.set_content(body)
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+        smtp.login(os.environ["EMAIL_ADDRESS"], os.environ["EMAIL_APP_PASSWORD"])
+        smtp.send_message(msg)
+
 
 
 def main():
@@ -135,6 +148,9 @@ def main():
         logging.info( 
             f"Arbeitnow: {len(arebeitnow_jobs)}, Adzuna: {len(adzuna_jobs)}, "
             f"Total after dedup: {len(all_jobs)}. Saved to {filename}")
+        
+        send_email(f"Junior Software Engineering Job Digest - {datetime.now().strftime('%Y-%m-%d')}", digest_text)
+        logging.info("Email sent successfully")
         
     except requests.RequestException as e:
         logging.error(f"API request failed: {e}")
