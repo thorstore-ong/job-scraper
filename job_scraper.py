@@ -112,9 +112,9 @@ def format_digest(jobs: list[dict]) -> str:
         return "\n".join(lines)
     
     for job in jobs:
-        lines.append(f"• [{job["source"]}] {job["title"]} at {job["company"]}")
-        lines.append(f" Location: {job["location"]}")
-        lines.append(f" Apply here: {job["url"]}")
+        lines.append(f"• [{job['source']}] {job['title']} at {job['company']}")
+        lines.append(f" Location: {job['location']}")
+        lines.append(f" Apply here: {job['url']}")
         lines.append("")
 
     return "\n".join(lines)
