@@ -1,1 +1,2 @@
-0 12 * * * cd /app && python job_scraper.py >> /var/log/cron.log 2>&1
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0 10 * * * root cd /app && python job_scraper.py >> /var/log/cron.log 2>&1

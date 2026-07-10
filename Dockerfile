@@ -10,8 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY job_scraper.py .
 
 COPY crontab.txt /etc/cron.d/job-scraper-cron
-RUN chmod 0644 /etc/cron.d/job-scraper-cron && crontab /etc/cron.d/job-scraper-cron
+RUN chmod 0644 /etc/cron.d/job-scraper-cron
 
-RUN touch /var/log/cron.log
-
-CMD cron && tail -f /var/log/cron.log
+COPY entrypoint.sh .
+RUN chmod +x entrypoint.sh && touch /var/log/cron.log
+CMD ["./entrypoint.sh"]
